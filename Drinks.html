@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Drink Product Page</title>
+  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,700,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <style>
+    /* ===== COLORS & BASE ===== */
+    :root {
+      --primary: #007ece;
+      --grey: #1c262b;
+      --grey-light: #29363e;
+      --white: #fff;
+      --red: #cc615f;
+    }
+
+    * { box-sizing: border-box; margin:0; padding:0; }
+    body { font-family: 'Open Sans', sans-serif; line-height:1.5; color:#141414; }
+    a { text-decoration:none; color: inherit; }
+    img { max-width:100%; display:block; }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes fadeIn { from { opacity:0; transform:translateY(10px);} to{opacity:1; transform:translateY(0);} }
+    @keyframes float { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-8px);} }
+    @keyframes pulse { 0%{box-shadow:0 0 0 0 rgba(0,126,206,0.4);}70%{box-shadow:0 0 0 12px rgba(0,126,206,0);}100%{box-shadow:0 0 0 0 rgba(0,126,206,0);} }
+
+    /* ===== CONTAINERS ===== */
+    .container { width:90%; max-width:1000px; margin:0 auto; display:flex; flex-wrap:wrap; gap:1.5%; }
+
+    /* ===== HEADER ===== */
+    header { color: var(--white); text-align:center; padding:10rem 0; position:relative; overflow:hidden; animation:fadeIn 0.8s ease; }
+    header h1 { font-size:3rem; margin-bottom:1rem; }
+    header h2 { font-weight:300; font-size:1.5rem; margin-bottom:1.5rem; }
+
+    /* HEADER BACKGROUND IMAGE */
+    .bg-image {
+      position:relative; overflow:hidden;
+    }
+    .bg-image::before {
+      content:''; position:absolute; top:0; left:0; width:100%; height:100%;
+      background: #333 url('https://orbotix.wpengine.netdna-cdn.com/wp-content/uploads/2013/07/Faster-4H5B55491.jpg') no-repeat center center;
+      background-size:cover; filter:blur(5px); opacity:.8; transform:scale(1.1); z-index:-1;
+      animation:fadeIn 1.2s ease;
+    }
+    .bg-image-2::before {
+      background-image:url('https://orbotix.wpengine.netdna-cdn.com/wp-content/uploads/2013/07/Kids3.jpg'); opacity:.6;
+    }
+
+    /* ===== BUTTONS ===== */
+    .btn {
+      display:inline-block; padding:.8rem 1rem; font-weight:500; font-size:1.3rem; color:#fff;
+      background:var(--primary); border:none; border-radius:5px;
+      text-shadow:0 1px rgba(0,0,0,0.3); box-shadow:0 0 2px rgba(0,0,0,0.2);
+      transition:transform 0.2s ease, background 0.2s ease;
+    }
+    .btn:hover { transform:translateY(-3px); background: #0092ff; }
+    .btn:active { transform:translateY(0); }
+    .btn-transparent { background:transparent; border:2px solid white; animation:pulse 2.5s infinite; }
+
+    /* ===== SECTIONS ===== */
+    section { padding:3.5rem 0; animation:fadeIn 0.8s ease; background:#fff; color:var(--grey); }
+    section.section--primary { background:var(--primary); color:var(--white); }
+    section.section--primary--alt { background:#4aa1e8; color:var(--white); }
+    section.section--primary--light { background:rgba(0,126,206,0.1); }
+    section.section--grey { background:var(--grey); color:var(--white); }
+    section.section--grey--light { background:var(--grey-light); color:var(--white); }
+
+    section h3 { text-align:center; font-weight:300; font-size:2rem; margin-bottom:1rem; }
+    section p, section li { font-size:1.2rem; font-weight:300; }
+    ul { list-style:none; }
+
+    /* ===== COLUMNS ===== */
+    .col { flex:1; margin:0 1.5%; }
+    .col-7 { flex:0 0 64%; }
+    .col-5 { flex:0 0 30%; }
+    .col-3 { flex:0 0 29%; }
+    @media(max-width:700px){ .col-7,.col-5,.col-3{flex:1 1 100%; margin:0; } }
+
+    /* ===== DETAILS & IMAGES ===== */
+    .details h3 { text-align:left; }
+    .details-img--ball { animation:float 4s ease-in-out infinite; }
+
+    /* ===== FEATURES ===== */
+    .features { text-align:center; padding:1rem; transition:transform 0.2s ease; }
+    .features:hover { transform:translateY(-4px); }
+    .features i { font-size:4rem; margin-bottom:1rem; }
+
+    /* ===== BLOCKQUOTE ===== */
+    blockquote { text-align:center; position:relative; margin:0; }
+    blockquote::before { content:'\201C'; font-size:2rem; color:var(--primary); display:inline-block; }
+    blockquote p { display:inline; font-size:1.5rem; }
+    blockquote cite { display:block; font-style:italic; margin-top:.5rem; }
+
+    /* ===== FOOTER ===== */
+    footer { background:#2d2b2a; color:rgba(255,255,255,.4); text-align:center; padding:2rem 0; font-size:.8rem; }
+    footer ul { display:flex; justify-content:center; gap:1rem; padding:0; list-style:none; margin-bottom:.5rem; }
+    footer a { color:rgba(255,255,255,.7); transition:color 0.2s ease; }
+    footer a:hover { color:#fff; }
+
+    /* ===== UTILS ===== */
+    .text--center { text-align:center; }
+    .text--left { text-align:left; }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="bg-image">
+    <div class="container text--center">
+      <h1>Awesome Product</h1>
+      <h2>Our drinks are so nice, they blow your mind.</h2>
+      <a href="#" class="btn btn-transparent">Order yours now!</a>
+    </div>
+  </header>
+
+  <!-- PRODUCT SECTION -->
+  <section>
+    <div class="container">
+      <div class="col-3 text--center">
+        <img src="https://www.coca-cola.com/content/dam/onexp/xe/en/offerings/wanta-fanta-ghana/hero-banner-1440-x-2560.jpg/width767.jpg" alt="Fanta drink">
+        <img src="https://www.coca-cola.com/content/dam/onexp/ng/en/offerings/sprite-heat-happens/05-22-2024/sprite_mobile_1440_x_2560_boy.jpg/width767.jpg" alt="Sprite drink">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSgbAh4WQkDTxcXv9ZSo9LnOzySlYHPSfB6vgesHU8kEwyFlCYsgVAIIT1f&s=10" alt="Other drink">
+      </div>
+      <div class="col-7 details">
+        <h3>Our drinks are perfect to cool you on a sunny day.</h3>
+        <p>Defeat thirst anytime of the day and always feel refreshed and energized with our cold drinks.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONVENIENCE SECTION -->
+  <section class="section--primary">
+    <div class="container">
+      <h3>Take our product with you everywhere you go.</h3>
+      <p>Our product is all you need. Anytime, any day, anywhere.</p>
+    </div>
+  </section>
+
+  <!-- TESTIMONIAL -->
+  <section class="section--primary--light">
+    <div class="container">
+      <blockquote>
+        <p>Love this product! So nice and refreshing. Could not live without it!</p>
+        <cite>Satisfied Customer</cite>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- REASONS -->
+  <section class="section--primary--alt bg-image bg-image-2">
+    <div class="container text--center">
+      <h3>Reasons to buy our product:</h3>
+      <div class="col-5 text--left">
+        <ul>
+          <li>It's the best</li>
+          <li>It's awesome</li>
+          <li>It makes you feel refreshed</li>
+          <li>Perfect for owanbe vibes</li>
+          <li>Chilled!</li>
+        </ul>
+      </div>
+      <div class="col-5 text--left">
+        <ul>
+          <li>One of the best, if not the best</li>
+          <li>Awesome taste</li>
+          <li>Makes you happy always</li>
+          <li>Brings smiles to families</li>
+          <li>Easy and affordable!</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CALL TO ACTION -->
+  <section class="text--center">
+    <div class="container">
+      <h3>Why are you still reading? Make a move!</h3>
+      <a href="#" class="btn">Order yours now!</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <ul>
+        <li><a href="#">Chilled drinks</a></li>
+        <li><a href="#">Contact</a></li>
+        <li><a href="#">Main page</a></li>
+      </ul>
+      <p>&copy; All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
