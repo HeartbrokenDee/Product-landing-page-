@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title> Pop's profolio </title>
+    <link rel="stylesheet" type="text/css" href="style.css">
+</head>
+<body>
+    <nav>
+        <div class="nav container">
+            <a href="#" class="logo"> Hi, I'm DAVID DANIEL OBUATHEKPE. </a>
+
+            <ul class="nav-links">
+                <li><a href="#home">home</a></li>
+                <li><a href="#about">about</a></li>
+                <li><a href="#skills">skills</a></li>
+                <li><a href="#project">Project</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <button class="hamburger" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+    <!----HERO SECTION------>
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1> Hi I'm <span>DAVID DAN OBUATHEKPE</span></h1>
+            <h2>FULL STACK DEVELOPER & COMPUTER ENGINEER</h2>
+            <p>BUILDING MODERN, FAST AND SCALABLE WEB APPLICATION FOR YOUR DAY TO DAY ACTIVITIES </p>
+
+            <div class="hero-buttons">
+                <a href="#projects" class="btn primary">View Projects</a>
+                <a href="#contact" class="btn outline">Get In Touch</a>
+            </div>
+
+            <div class="terminal-window">
+                <div class="terminal-header">
+                    <div class="dot red"></div>
+                    <div class="dot yellow"></div>
+                    <div class="dot green"></div>
+                </div>
+                <div class="terminal-body">
+                    <p><span class="prompt"DAVID PORTFOLIO \~</span> <span class="command">WHO AM I?</span></p>
+                    <p class="output">FULL STACK DEVELOPER / PROBLEM SOLVER / TECH ENGINEER</p>
+                    <p><span class="prompt">DAVID PORTFOLIO \~</span> <span class="command">cat skills.txt</span></p>
+                    <p class="output">HTML, CSS,TAILWIND CSS, JAVASCRIPT, BOOTSTRAP, REACT, PYTHON, NODE.JS, COMPUTER PREVENTIONS AND HARDWARE MAINTAINANCE </p>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!------ABOUT ME------>
+    <section id ="about" class="about">
+        <h2> ABOUT ME </h2>
+
+        <div class="about-container">
+            <div class="about photo">
+                <!---put in your picture later-->
+                <img src=""
+            </div>
+
+            <div class="about text">
+                <p>
+                    I'M A FULL-STACK DEVELOPER AND A COMPUTER HARDWARE ENGINEER BASED IN LAGOS WITH 3+ YEARS OF EXPERIENCE BUILDING RESPONSIVE  AND USER FRIENDLY WEB APPLICATION. I ALSO HAVE A 5+ YEARS IN COMPUTER ENGINEERING I HELP TROUBLESHOOT AND SET UP YOUR COMPUTER SO IT FUNCTIONS AS INTENDED AND ALSO GIVE IT PROPER MAINTAINANCE WHEN DUE, I LOVE SOLVING PROBLEMS AND PROVIDING SOLUTIONS WITH A CLEAN AND MAINTAINABLE CODES.
+                </p> 
+            <div class="info-cards">
+                <div class="card">
+                    <h3>Location</h3>
+                    <p>LAGOS, NIGERIA</p>
+                </div>
+                <div class="card">
+                    <h3>Availability</h3>
+                    <p>Freelance / Full-time</p>
+                </div>
+            </div>
+            </div>
+        </div>
+    </section>
+
+    <!-----SKILLS------>
+    <section id="skills" class="skills">
+        <h2>skills</h2>
+
+        <div class="skills-grid">
+        <div class="skills-card">
+            <h3>Front-end</h3>
+        <div class="progress" data-width="80">
+        <div class="progress-bar" style="width: 0%;"></div>
+        </div>
+            <p>HTML,CSS,TAILWIND CSS, BOOTSTRAP, JAVASCRIPT,REACT, NEXT JS.</p>
+        </div>
+        <div class="skills-grid">
+        <div class="skills-card">
+            <h3>Back-end</h3>
+        <div class="progress" data-width="20">
+        <div class="progress-bar" style="width: 0%;"></div>
+        </div>
+        <p>NODE.JS, PYTHON, EXPRESS, REST API, MONGO DB, POSTGRE SQL</p>
+        </div>
+
+        <div class="skills-grid">
+        <div class="skills-card">
+            <h3>HARDWARE IT PROFESSIONAL</h3>
+        <div class="progress" data-width="90">
+        <div class="progress-bar" style="width: 0%;"></div>
+        </div>
+        <p>TROUBLESHOOTING, PARTS REPLACEMENT,INSTALLION OF RECOMMENDED SOFTWARES,INTERNET CONNECTIVITY</p>
+        </div>
+    </div>
+    </section>
+    <!---------PROJECTS----------->
+
+
+    <!---------CONTACT------------>
+    <section id="contact" class="contact">
+     <h2>Get In Touch</h2>
+    <div class="contact-container">
+        <div class="contact-info">
+            <p> I'M CURRENTLY Available for Freelance and Full Time Opportunities.</p>
+            <p>Feel free to reach out through any of this channels</p>
+
+            <ul>
+                <li>Email: <a href="Gmail:dd41699@gmail.com">dd41699@gmail.com</a></li>
+                <li>Email: <a href="Gmail:deenarvis@gmail.com">deenarvis@gmail.com</a></li>
+                <li>Github: <a href="https://github.com//HeartbrokenDee" target="_blank">@HeartbrokenDee</a></l>
+            </ul>
+        </div>
+    
+        <!--------footer---------->
+        <footer>
+            <p> &copy;<script>document.write(new Date().getFullYear())</script>DAVID DANIEL OBUATHEKPE. All right reserved.</p>
+            <p>Born For This</p>
+        </footer>
+        <script>
+const hamburger = document.querySelector('.hamburger');
+const navLinks = document.querySelector('.nav-links');
+
+hamburger.addEventListener('click', () => {
+    navLinks.classList.toggle('active');
+});
+</script>
+<script>
+document.querySelectorAll('.progress').forEach(bar => {
+    let width = bar.getAttribute('data-width');
+    bar.querySelector('.progress-bar').style.width = width + '%';
+});
+</script>
+<div class="cursor"></div>
+<script>
+const cursor = document.querySelector('.cursor');
+
+document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+});
+</script>
+<script>
+window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    nav.classList.toggle('scrolled', window.scrollY > 50);
+});
+</script>
+
+</body>
+</html>
